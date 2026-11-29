@@ -7,21 +7,27 @@ cover_image: https://raw.githubusercontent.com/vishalmysore/AI/main/articles/vec
 canonical_url:
 ---
 
-Flat vector retrieval found part of the answer 92% of the time, and the whole answer far less often.
-
-That gap is what the Vector RAG vs Graph RAG debate is really about. So I put flat vector-style retrieval and graph retrieval side by side, on the same questions, in two projects I've built that run entirely in a browser tab.
-
-Short version: **Graph RAG won on multi-hop questions, and made things worse when its edges were weak.**
-
-## Vector RAG vs Graph RAG in one picture
+Retrieval-augmented generation (RAG) gives a language model the right pieces of your documents before it answers. How you find those pieces is the retrieval step, and today there are two main ways to do it: **Vector RAG** and **Graph RAG**.
 
 ![Vector RAG vs Graph RAG: the same question about flash photography on the dome floor. Vector RAG finds the camera rule but misses the definition. Graph RAG follows the cross-reference and gets both facts](https://raw.githubusercontent.com/vishalmysore/AI/main/articles/vector-rag-vs-graph-rag/images/vector-rag-vs-graph-rag-hero.png)
 
-**Vector RAG** splits documents into chunks, turns each chunk into an embedding, and at question time returns the top-k chunks closest to the question. It's simple, fast, cheap to build, and it's the default in almost every RAG tutorial.
+## What is Vector RAG?
 
-**Graph RAG** (often written GraphRAG) adds structure. Chunks, entities or documents become nodes. Relationships become edges: "cites", "defines", "same author", "shared in the same thread". Retrieval doesn't stop at "what looks similar to the question?". It asks "what is *connected* to the things that look similar?"
+Vector RAG splits documents into chunks, turns each chunk into an embedding, and at question time returns the top-k chunks closest to the question. It's simple, fast, cheap to build, and it's the default in almost every RAG tutorial.
 
-That one extra step is the whole difference. And it matters most when the answer lives in two places that don't look alike.
+Its weakness: each chunk is ranked on its own. It has no idea that one chunk defines a term another chunk uses.
+
+## What is Graph RAG?
+
+Graph RAG (often written GraphRAG) adds structure. Chunks, entities or documents become nodes. Relationships become edges: "cites", "defines", "same author", "shared in the same thread". Retrieval doesn't stop at "what looks similar to the question?". It asks "what is *connected* to the things that look similar?"
+
+That one extra step is the whole difference. It matters most when the answer lives in two places that don't look alike, and it costs more to build and maintain.
+
+## What I tested
+
+To see where each one actually wins, I put flat vector-style retrieval and graph retrieval side by side, on the same questions, in two projects I've built that run entirely in a browser tab.
+
+Short version: flat retrieval found *part* of the answer 92% of the time, but the *whole* answer far less often. **Graph RAG fixed multi-hop questions, and made things worse when its edges were weak.**
 
 ## The question that breaks vector RAG
 
