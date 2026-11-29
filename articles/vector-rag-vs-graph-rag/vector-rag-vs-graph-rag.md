@@ -7,10 +7,12 @@ cover_image: https://raw.githubusercontent.com/vishalmysore/AI/main/articles/vec
 canonical_url:
 ---
 
+Flat vector retrieval found part of the answer 92% of the time, and the whole answer far less often. I turned that into a 60-second Christmas carol called **Jingle RAG**, to the tune of Jingle Bells, then measured whether the carol was right.
+
 > *Vector RAG, Vector RAG, vector all the way...*
 > *till you need a multi-hop and context slips away!*
 
-Yes, I made a 60-second Christmas carol about retrieval. To the tune of Jingle Bells. It's called **Jingle RAG**, and the whole Vector RAG vs Graph RAG debate fits into two verses:
+The whole Vector RAG vs Graph RAG debate fits into two verses:
 
 {% youtube 4_04JNhzbD8 %}
 
@@ -65,6 +67,8 @@ Everything runs in the tab. No server, no API key.
 ## Results: where Graph RAG helps and where it hurts
 
 ![Flat top-k vs chunk graph complete-evidence recall table: structure-aware chunks rise from 62% to 69% with the graph, sentence windows fall from 23% to 15%](https://raw.githubusercontent.com/vishalmysore/AI/main/articles/vector-rag-vs-graph-rag/images/flat-vs-graph-recall-table.png)
+
+A note on scale before the numbers: the test set has 13 multi-fact questions, so each step here is one question. Treat these as directional, not as a benchmark.
 
 Three things jump out.
 
