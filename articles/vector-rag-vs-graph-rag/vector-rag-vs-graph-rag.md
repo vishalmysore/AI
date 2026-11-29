@@ -1,5 +1,5 @@
 ---
-title: "Vector RAG vs Graph RAG: I Wrote a Christmas Carol About It, Then Measured Who Actually Wins"
+title: "Vector RAG vs Graph RAG: Where Each One Wins, Measured in the Browser"
 published: false
 description: "Vector RAG vs Graph RAG (GraphRAG), tested in the browser. Flat top-k retrieval found part of the answer 92% of the time but the whole answer far less often. Here is where a knowledge graph fixes multi-hop questions, where it makes things worse, and the hybrid pattern I use now."
 tags: rag, graphrag, ai, llm
@@ -7,22 +7,11 @@ cover_image: https://raw.githubusercontent.com/vishalmysore/AI/main/articles/vec
 canonical_url:
 ---
 
-Flat vector retrieval found part of the answer 92% of the time, and the whole answer far less often. I turned that into a 60-second Christmas carol called **Jingle RAG**, to the tune of Jingle Bells, then measured whether the carol was right.
+Flat vector retrieval found part of the answer 92% of the time, and the whole answer far less often.
 
-> *Vector RAG, Vector RAG, vector all the way...*
-> *till you need a multi-hop and context slips away!*
+That gap is what the Vector RAG vs Graph RAG debate is really about. So I put flat vector-style retrieval and graph retrieval side by side, on the same questions, in two projects I've built that run entirely in a browser tab.
 
-The whole Vector RAG vs Graph RAG debate fits into two verses:
-
-{% youtube 4_04JNhzbD8 %}
-
-*(If the embed doesn't load: [watch the short on YouTube](https://www.youtube.com/shorts/4_04JNhzbD8).)*
-
-![Four frames from the Jingle RAG short: vector RAG sleigh full of chunks, a flat embedding space, top-k missing links and making it up, and Graph RAG lighting up a knowledge graph tree with 4 of 4 hops](https://raw.githubusercontent.com/vishalmysore/AI/main/articles/vector-rag-vs-graph-rag/images/jingle-rag-frames.png)
-
-A song is a fun way to make a point. It's a terrible way to prove one. So this post is the other half: what actually happened when I put flat vector-style retrieval and graph retrieval side by side, on the same questions, in two projects I've built that run entirely in a browser tab.
-
-Short version: **Graph RAG won exactly where the song says it would, and lost in a place the song doesn't mention.**
+Short version: **Graph RAG won on multi-hop questions, and made things worse when its edges were weak.**
 
 ## Vector RAG vs Graph RAG in one picture
 
@@ -49,7 +38,7 @@ Fact 1 looks a lot like the question. It mentions flash and photography. It rank
 
 Fact 2 is a definition. It doesn't mention cameras or flash at all. It ranks third, and by then the context budget is full, so a shorter chunk about the telescope takes its spot.
 
-The LLM gets half the evidence. It will still answer, confidently. That's the "hallucinates the case" line in the carol, and it's the most common way RAG systems go wrong in production: **nothing errors, the answer is just built on a partial context.**
+The LLM gets half the evidence. It will still answer, confidently. That's the most common way RAG systems go wrong in production: **nothing errors, the answer is just built on a partial context.**
 
 ## How I measured it: complete-evidence recall
 
@@ -80,7 +69,7 @@ Three things jump out.
 
 ![Question inspector in chunk-graph mode for "Is flash photography allowed on the dome floor?": both evidence spans now reach the context](https://raw.githubusercontent.com/vishalmysore/AI/main/articles/vector-rag-vs-graph-rag/images/09-inspector-graph.png)
 
-**3. The graph made sentence windows *worse*: 23% down to 15%.** This is the part nobody puts in a Christmas song. Lexical edges between big, mixed-topic windows mostly connect a chunk to its look-alikes. PageRank then lifts those neighbours above a correct pick, and they take its place in the budget.
+**3. The graph made sentence windows *worse*: 23% down to 15%.** This is the part GraphRAG pitches leave out. Lexical edges between big, mixed-topic windows mostly connect a chunk to its look-alikes. PageRank then lifts those neighbours above a correct pick, and they take its place in the budget.
 
 Then I switched off one thing: cross-reference resolution. Structure-aware graph mode dropped from 69% straight back to 62%, the same as flat. **The entire graph gain came from the cross-reference edges.** The similarity edges added nothing.
 
@@ -122,24 +111,33 @@ After building both, this is where I've landed:
 
 **Keep the graph honest about time.** A knowledge graph that remembers facts but not when they changed will happily connect your question to last quarter's answer. This is why so much of the current agent memory work is about temporal graphs, and it's the same problem I ran into building memory that knows when to forget.
 
-## The carol was right (mostly)
+## The takeaway
 
-> *Now Graph RAG takes the lead, with nodes and edges bright,*
-> *connecting every entity to get the answer right!*
+Graph RAG earns its place on questions whose answer is spread across pieces that don't look alike. On the dome-floor question the graph found the missing definition, and the answer went from a confident guess to two cited facts.
 
-True, for the questions that need it. On the dome-floor question the graph found the missing definition and the answer went from a confident guess to two cited facts.
-
-What the song leaves out: **a graph is only as good as its edges.** Bad edges spread relevance to the wrong neighbours, and you end up worse than plain vector RAG. Knowledge graphs, linking all the way, but only along links that are real.
+But **a graph is only as good as its edges.** Bad edges spread relevance to the wrong neighbours, and you end up worse than plain vector RAG.
 
 Try both yourself, nothing to install:
 
-- 🎄 **The short:** https://www.youtube.com/shorts/4_04JNhzbD8
 - ✂️ **Chunking Lab (flat vs chunk graph):** https://vishalmysore.github.io/advancedRagDemo/chunking.html (try `?mode=graph&q=7` for the flash-photography case)
 - 🔎 **Advanced Local RAG (vector, BM25 and hybrid in the browser):** https://vishalmysore.github.io/advancedRagDemo/
 - 🕸️ **OpenTube Ask the graph:** https://vishalmysore.github.io/OpenTube/ask.html
 - 💻 **Code:** [advancedRagDemo](https://github.com/vishalmysore/advancedRagDemo) · [OpenTube](https://github.com/vishalmysore/OpenTube) · [sagejava](https://github.com/vishalmysore/sagejava)
 
-Is your RAG pipeline still flat top-k, or have you added a graph? And did it actually help? Tell me in the comments. Bonus points if you reply in Jingle Bells meter.
+Is your RAG pipeline still flat top-k, or have you added a graph? And did it actually help? Tell me in the comments.
+
+## 🎄 Happy holidays
+
+One more thing, for the season: I made a 60-second carol about all this, **Jingle RAG**, to the tune of Jingle Bells.
+
+> *Vector RAG, Vector RAG, vector all the way...*
+> *till you need a multi-hop and context slips away!*
+
+{% youtube 4_04JNhzbD8 %}
+
+*(If the embed doesn't load: [watch the short on YouTube](https://www.youtube.com/shorts/4_04JNhzbD8).)*
+
+Happy holidays, and may all your evidence make it into the context.
 
 ---
 
