@@ -130,6 +130,33 @@ Try both yourself, nothing to install:
 - 🕸️ **OpenTube Ask the graph:** https://vishalmysore.github.io/OpenTube/ask.html
 - 💻 **Code:** [advancedRagDemo](https://github.com/vishalmysore/advancedRagDemo) · [OpenTube](https://github.com/vishalmysore/OpenTube) · [sagejava](https://github.com/vishalmysore/sagejava)
 
+## More of my work on Graph RAG, ontologies and retrieval
+
+This post builds on a lot of earlier projects. If you want to go deeper, all of these are open source:
+
+**Graph RAG and knowledge graphs**
+- [graphrag](https://github.com/vishalmysore/graphrag): GraphRAG with Neo4j and Qdrant, built in Java on Protégé
+- [graphraggovernance](https://github.com/vishalmysore/graphraggovernance): GraphRAG vs traditional RAG for regulatory compliance
+- [agenticknowledgegraph](https://github.com/vishalmysore/agenticknowledgegraph): an agentic knowledge graph on the embeddable Kuzu graph database
+- [graphbaby](https://github.com/vishalmysore/graphbaby): turn ideas into knowledge graphs with AI
+- [gamWebLLM](https://github.com/vishalmysore/gamWebLLM): hierarchical graph-based agentic memory for LLM agents, in the browser
+
+**Protégé plugins**
+- [lucene-protege-plugin](https://github.com/vishalmysore/lucene-protege-plugin): RAG inside Protégé with OWL-aware chunking
+- [neo4j-protege-plugin](https://github.com/vishalmysore/neo4j-protege-plugin): import and export ontologies between Neo4j and Protégé, with natural-language queries
+- [vidyaastra-protege-plugin](https://github.com/vishalmysore/vidyaastra-protege-plugin): an AI plugin to view, create and modify graphs in Protégé
+
+**Ontologies in the browser**
+- [OntoLive](https://vishalmysore.github.io/ontolive/): an OWL/Turtle viewer and ontology builder that needs only a browser tab
+- [OntoCompute](https://vishalmysore.github.io/ontoCompute/): an LLM reading English rules vs a reasoner running OWL axioms, side by side
+
+**Retrieval, chunking and evaluation**
+- [chunkking](https://github.com/vishalmysore/chunkking): traditional chunking vs late chunking
+- [agenticmemory](https://github.com/vishalmysore/agenticmemory): a local agentic memory RAG system on Lucene and a vector DB, in Java
+- [ragevalinjava](https://github.com/vishalmysore/ragevalinjava): RAG evaluation metrics in Java
+- [ragCompressionDemo](https://github.com/vishalmysore/ragCompressionDemo): how RAG context compression works, compared
+- [layaAsRagJudge](https://github.com/vishalmysore/layaAsRagJudge): a small model as a judge of whether retrieved evidence supports a claim
+
 Is your RAG pipeline still flat top-k, or have you added a graph? And did it actually help? Tell me in the comments.
 
 ## 🎄 Happy holidays
