@@ -9,34 +9,28 @@ canonical_url:
 
 ![A horse pulling a car down a cobbled street while a crowd claps under a banner that says Back to Basics, Human Effort Wins](https://raw.githubusercontent.com/vishalmysore/AI/main/articles/horse-drawn-ai-agents/images/horse-drawn-ai-agents-hero.png)
 
-Look at this picture for a second.
+**AI coding agents** can read an entire codebase, implement a feature, run automated tests, parse failures, and self-correct—all within a single autonomous loop. Yet most software engineering teams still wrap these agents in legacy Agile rituals built for human latency: **Jira tickets**, one-line **user stories**, manual **Given/When/Then spreadsheets**, and premature **microservices**.
 
-There's a perfectly good car in the middle of the street. Someone has taken the engine out of the equation and tied a horse to the front. The driver is waving, the crowd is clapping, and the banner says "Back to basics. Human effort wins."
+Look at the hero image above for a second.
 
-This really happened. In Canada during the Depression, people who couldn't afford gas hitched horses to their cars and called them "Bennett buggies". It made sense then. There was no fuel.
+There is a perfectly good car in the middle of the street, yet someone has taken the engine out of the equation and hitched a horse to the front. During the Great Depression in Canada, people who couldn't afford gas tied horses to their cars and called them **Bennett buggies**. It made sense when there was no fuel.
 
-We have the fuel now. And a lot of us are still hitching the horse.
+In software engineering today, we have the fuel. Autonomous coding agents are the engine—yet many teams keep hitching legacy Agile processes to the front and applauding the effort.
 
-## The car showed up. We kept the horse.
+Here are the four most common **agent-workflow anti-patterns** slowing down engineering teams right now:
 
-AI coding agents can read a codebase, write a feature, run the tests, read the failures and fix them, all in one loop. That's the engine.
+- **Jira tickets and story points for every agent change:** Asking an AI agent to generate acceptance criteria and story points so a 12-minute coding task can wait in a backlog for human sprint grooming.
+- **One-line user stories without specs:** Handing an agent *"As a user, I want..."* prompts that force it to guess edge cases instead of giving it a clear **spec-driven development** contract.
+- **Unrunnable Given/When/Then test cases:** Having agents generate static BDD scenarios in spreadsheets for manual QA instead of executable automated tests.
+- **Microservices by reflex:** Splitting small codebases across multiple repositories, breaking the agent's context window and cross-module atomicity when a **modular monolith** performs significantly better.
 
-Here's what I keep seeing teams do with it:
+Every one of those practices solved a real coordination problem for *human* teams. Humans are slow, forget context, work across parallel squads, and need shared ceremonies to stay aligned. AI coding agents don't suffer from human latency—so those rituals stop helping and start creating bottlenecks.
 
-- Ask the agent to **create a Jira story**, with acceptance criteria and story points, so it can wait for grooming.
-- Ask the agent to **turn a one-line "As a user, I want..." story into more one-line stories**, and hand those to another agent.
-- Ask the agent to **write test cases in Given/When/Then format** and paste them into a test management tool, where a person checks them by hand later.
-- Ask the agent to **split the code into microservices** because "that's how we build things here", even when there are three developers and one product.
+When factories first adopted electric motors, many simply replaced their central steam engine with one giant electric motor while keeping the old overhead belts and line shafts intact. Productivity only surged decades later when engineers redesigned the factory floor around independent motors on every machine.
 
-Each of these was a smart answer to a real problem. The problem was humans. Humans are slow, forget things, work in parallel teams and need a shared language. The rituals were built around us.
-
-The agent doesn't have those problems. So the rituals stop helping, and start slowing it down.
-
-This isn't new, by the way. When factories first got electric motors, many of them just swapped out the big steam engine for one big electric motor and kept the old line shafts and belts running through the building. The productivity jump only came decades later, once people redesigned the factory floor around small motors on each machine. Same story, new engine.
+We are at that exact inflection point in **AI-assisted software engineering**. Here is how to drop the four legacy habits, double down on **test-driven development (TDD)** as an agent guardrail, and build an **agent-native engineering workflow**.
 
 ![Comparison table: four habits we keep tying to AI agents, why each existed, what it costs now and what to do instead](https://raw.githubusercontent.com/vishalmysore/AI/main/articles/horse-drawn-ai-agents/images/old-habits-vs-agent-native.png)
-
-Let's take them one at a time. Then I'll get to the one old habit you should do *more* of.
 
 ## Horse #1: A Jira ticket for every change
 
