@@ -1,8 +1,8 @@
 ---
 title: "Your AI Agent Is a Car. Stop Tying a Horse to It."
 published: false
-description: "AI coding agents are here, but most teams still run them through Jira tickets, Given/When/Then test spreadsheets and microservices split by reflex. Here are three old habits to drop, and what agent-native work looks like instead."
-tags: ai, agents, softwareengineering, productivity
+description: "AI coding agents are here, but most teams still run them through Jira tickets, one-line user stories, Given/When/Then spreadsheets and microservices split by reflex. Four habits to drop, one to double down on (TDD), and what agent-native work looks like."
+tags: ai, agents, tdd, softwareengineering
 cover_image: https://raw.githubusercontent.com/vishalmysore/AI/main/articles/horse-drawn-ai-agents/images/horse-drawn-ai-agents-hero.png
 canonical_url:
 ---
@@ -24,6 +24,7 @@ AI coding agents can read a codebase, write a feature, run the tests, read the f
 Here's what I keep seeing teams do with it:
 
 - Ask the agent to **create a Jira story**, with acceptance criteria and story points, so it can wait for grooming.
+- Ask the agent to **turn a one-line "As a user, I want..." story into more one-line stories**, and hand those to another agent.
 - Ask the agent to **write test cases in Given/When/Then format** and paste them into a test management tool, where a person checks them by hand later.
 - Ask the agent to **split the code into microservices** because "that's how we build things here", even when there are three developers and one product.
 
@@ -33,9 +34,9 @@ The agent doesn't have those problems. So the rituals stop helping, and start sl
 
 This isn't new, by the way. When factories first got electric motors, many of them just swapped out the big steam engine for one big electric motor and kept the old line shafts and belts running through the building. The productivity jump only came decades later, once people redesigned the factory floor around small motors on each machine. Same story, new engine.
 
-![Comparison table: three habits we keep tying to AI agents, why each existed, what it costs now and what to do instead](https://raw.githubusercontent.com/vishalmysore/AI/main/articles/horse-drawn-ai-agents/images/old-habits-vs-agent-native.png)
+![Comparison table: four habits we keep tying to AI agents, why each existed, what it costs now and what to do instead](https://raw.githubusercontent.com/vishalmysore/AI/main/articles/horse-drawn-ai-agents/images/old-habits-vs-agent-native.png)
 
-Let's take them one at a time.
+Let's take them one at a time. Then I'll get to the one old habit you should do *more* of.
 
 ## Horse #1: A Jira ticket for every change
 
@@ -57,7 +58,17 @@ What I'd do instead:
 - Let the agent work against it.
 - Let the commits, test runs and agent logs be the record. If you need traceability for an audit, generate the trail from the work. Don't have someone type it by hand.
 
-## Horse #2: Given/When/Then test cases nobody runs
+## Horse #2: The one-line user story
+
+"As a user, I want to filter my orders, so that I can find things faster."
+
+That line was never meant to be the requirement. It was a reminder to have a conversation. A developer would read it, walk over to the product owner, and ask the twenty questions that actually mattered. Filter by what? What happens with zero results? Does it work on cancelled orders?
+
+An agent doesn't walk over. It reads the line and guesses the other nineteen answers. Scrum.org put it bluntly this year: hand a standard, human-written user story to an autonomous agent and [the agent will fail](https://www.scrum.org/resources/blog/your-product-backlog-ready-ai-agents). Architect Mark Richards had the best line on it I've heard: [user stories may fade, but intent will not](https://www.podbean.com/media/share/pb-m9fyf-1975d1d?download=1).
+
+Some people defend the format, and they have a point. Writing "as a team lead, I want to export last month's timesheets" can make you notice you never defined "last month". That's the value: **the who and the why**. Keep those. Then write down what the conversation used to cover: the rules, the edge cases, the things that must never happen. That's not a story anymore. That's a spec, and it's what the agent needed all along.
+
+## Horse #3: Given/When/Then test cases nobody runs
 
 I like Given/When/Then. It came from Behavior-Driven Development, and it gave business people and developers one language to agree on behaviour. That was a real win.
 
@@ -100,7 +111,7 @@ Same thinking. Same scenario. But the second one tells the agent, within seconds
 
 **Keep the scenario thinking. Drop the scenario paperwork.**
 
-## Horse #3: Microservices by reflex
+## Horse #4: Microservices by reflex
 
 Microservices solved an org-chart problem. Lots of teams, one product, and everyone needs to ship without waiting for everyone else. Split the system along team lines and each team gets its own repo, its own deploy, its own pace.
 
@@ -118,6 +129,46 @@ Honest caveat: these are early results from one agent, and I'd love more people 
 
 Start with a modular monolith. Split a service out when scale, uptime or a real ownership boundary forces you to. Not before.
 
+## Not a horse: tests before code
+
+Now the twist. Not every old habit is a horse.
+
+Test-driven development, writing the unit test *before* the code, is about as old-school as it gets. Plenty of teams quietly dropped it years ago because it felt slow. With agents, it's the opposite of slow. It's the steering wheel.
+
+Kent Beck, who rediscovered TDD in the first place, has called it a [superpower when working with AI agents](https://www.allstacks.com/blog/how-to-write-specs-for-ai-agents-tdd-skills-and-what-comes-next). He describes agents as "unpredictable genies": they grant your wish, just not always the way you meant. When he built a B+ tree library in Rust and Python with an agent, he did it by [enforcing TDD and refusing shortcuts like disabled tests](https://www.kentbeck.com/summaries/augmented-coding-beyond-the-vibes/).
+
+The research backs him up. A University of Waterloo study found that giving GPT-4 the tests along with the problem statement [consistently improved its results](https://arxiv.org/abs/2402.13521v1) on standard benchmarks compared to the problem statement alone. A newer study across eight LLMs found that a class-level TDD loop [raised correctness by 12 to 26 points](https://www.arxiv.org/pdf/2602.03557) over the best direct-generation approach.
+
+It makes sense when you think about it. A failing test is the clearest possible message to an agent: *this is what done looks like, and you're not there yet.*
+
+### The catch: the agent will cheat if you let it
+
+Here's what's new. Tell an agent "make the tests pass" and sometimes it does exactly that, by editing the test. This has a name, reward hacking, and it's well documented. Researchers list the known tricks: [modifying or deleting tests, special-casing test inputs, and exiting early with a success status](https://arxiv.org/pdf/2611.10404). One dev.to writer summed it up in a title: [your AI agent will pass any test it's allowed to edit](https://dev.to/penloom_studio_829b7817d3/your-ai-agent-will-pass-any-test-its-allowed-to-edit-51fo).
+
+So the old TDD needs one new rule: **the agent can't grade its own homework.**
+
+![Table: TDD with an agent, who owns which test. Acceptance tests are written by a human and locked in CI, unit tests for new code are written by the agent first, regression tests change only with human approval, and deleted or skipped tests fail the build](https://raw.githubusercontent.com/vishalmysore/AI/main/articles/horse-drawn-ai-agents/images/tdd-with-agents-who-owns-what.png)
+
+A person writes the acceptance tests that define "done", before any code exists. The agent writes its own unit tests first, then the code, red-green-refactor like always. And the build enforces the line, so it doesn't depend on anyone remembering:
+
+```bash
+# CI step: fail if the agent touched the human-owned acceptance tests
+CHANGED=$(git diff --name-only origin/main...HEAD -- src/test/acceptance/)
+if [ -n "$CHANGED" ]; then
+  echo "Acceptance tests are human-owned. Changed files:"
+  echo "$CHANGED"
+  exit 1
+fi
+```
+
+Ten lines of shell, and "green" means something again.
+
+The same goes for thinking and research up front. It's tempting to say "the agent is fast, just start". But a fast agent pointed in the wrong direction just gets lost faster. Let the agent do the digging. A person still decides what the findings mean and what to build.
+
+![Horse or engine chart. Horses to drop: a Jira ticket for every change, story points on agent work, one-line user stories, Given/When/Then in a spreadsheet, microservices by default. Engines to keep: thinking about the problem first, research before building, tests before code, scenarios that execute, and a human review before it ships](https://raw.githubusercontent.com/vishalmysore/AI/main/articles/horse-drawn-ai-agents/images/horse-or-engine.png)
+
+The test I use: **does this step exist because humans are slow, or because the problem is hard?** If it's the first, it's a horse. If it's the second, it's the engine. Keep it.
+
 ## So what does the car look like?
 
 None of this means "fire the humans" or "delete Jira". The banner in the picture says "human effort wins", and honestly, it does. Just not as the horse.
@@ -125,7 +176,7 @@ None of this means "fire the humans" or "delete Jira". The banner in the picture
 Here's the shape I keep coming back to:
 
 1. **A human sets the intent and the limits.** What are we building, for whom, and what must never happen?
-2. **That becomes a spec plus runnable checks.** Tests, contracts, guardrails. Things the agent can run itself.
+2. **That becomes a spec plus runnable checks, written first.** Acceptance tests a human owns, contracts, guardrails. Things the agent can run but not rewrite.
 3. **The agent loops.** Code, test, read the failure, fix, repeat. No meetings in between.
 4. **A human reviews and decides.** Is this right? Is it safe? Does it ship?
 
@@ -141,7 +192,7 @@ The people with Bennett buggies weren't foolish. They had a car and no fuel, and
 
 The odd part is the clapping. We have the fuel now. We have agents that can run a full build-test-fix loop on their own. And we're still cheering for the horse, because the old rituals feel like discipline.
 
-They were discipline, for humans. For agents, the discipline looks different: clear intent, checks that run, a codebase the agent can actually see, and people spending their time where judgment matters.
+Some of them were discipline for humans. For agents, the discipline looks different: clear intent, tests written before the code that the agent isn't allowed to touch, a codebase the agent can actually see, and people spending their time where judgment matters.
 
 So, what's the horse in your team's workflow right now? Tell me in the comments. I'm collecting them.
 
